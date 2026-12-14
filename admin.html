@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小小新之助资源库 · 后台</title>
+<style>
+  :root {
+    --ink:#171717; --muted:#50545a; --cyan:#00aeec; --pink:#ff6699; --yellow:#ffef00; --green:#17663e;
+    --line:3px solid var(--ink);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  body {
+    background:#f4f7f7 radial-gradient(#b9cbd2 1px, transparent 1px) 0 0/16px 16px;
+    color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+    padding:16px 14px 40px; line-height:1.55;
+  }
+  .wrap { max-width:760px; margin:0 auto; }
+  h1 { font-size:1.3rem; font-weight:900; margin-bottom:4px; }
+  .sub { font-size:.78rem; color:var(--muted); font-weight:700; margin-bottom:14px; }
+  .card {
+    background:#fff; border:var(--line); border-radius:8px; box-shadow:4px 4px var(--ink);
+    padding:13px; margin-bottom:14px;
+  }
+  .btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    padding:9px 16px; border:2px solid var(--ink); border-radius:6px; background:#fff;
+    font-size:.84rem; font-weight:800; box-shadow:3px 3px var(--ink); cursor:pointer;
+    transition:transform .12s, box-shadow .12s;
+  }
+  .btn:active { transform:translate(2px,2px); box-shadow:0 0 var(--ink); }
+  .btn:disabled { opacity:.5; }
+  .btn-pink { background:var(--pink); }
+  .btn-yellow { background:var(--yellow); }
+  .btn-cyan { background:var(--cyan); }
+  input[type=password], input[type=text], textarea {
+    width:100%; border:2px solid var(--ink); border-radius:6px; padding:9px 10px;
+    font-size:.86rem; font-family:inherit; background:#fff; outline:none; resize:vertical;
+  }
+  textarea { min-height:92px; line-height:1.6; }
+  input:focus, textarea:focus { box-shadow:3px 3px var(--cyan); }
+  label { display:block; font-size:.75rem; font-weight:800; color:var(--muted); margin:8px 0 4px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  .vcard { background:#fff; border:var(--line); border-radius:8px; box-shadow:4px 4px var(--ink); padding:12px; margin-bottom:16px; }
+  .vhead { display:flex; gap:8px; align-items:flex-start; margin-bottom:6px; }
+  .vtag { flex:none; padding:1px 7px; border:2px solid var(--ink); border-radius:5px; background:var(--yellow); font-size:.68rem; font-weight:900; }
+  .vt { font-size:.86rem; font-weight:800; line-height:1.45; }
+  .vbv { font-size:.7rem; color:var(--muted); font-weight:700; margin-top:2px; }
+  .vcard .row { justify-content:space-between; }
+  .status { font-size:.76rem; font-weight:800; color:var(--muted); margin-top:8px; }
+  .status.ok { color:var(--green); }
+  .toast {
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%, 14px);
+    background:var(--ink); color:#fff; padding:10px 18px; border-radius:8px; font-size:.82rem; font-weight:800;
+    opacity:0; transition:.2s; pointer-events:none; z-index:99; max-width:90vw;
+  }
+  .toast.show { opacity:1; transform:translate(-50%,0); }
+  details { margin-top:10px; font-size:.78rem; }
+  details summary { cursor:pointer; font-weight:800; color:var(--muted); }
+  details ol { margin:8px 0 0 18px; color:var(--muted); font-weight:600; line-height:1.9; }
+  details a { color:var(--ink); font-weight:800; text-decoration:underline; }
+  .topbar { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .back { font-size:.78rem; font-weight:800; color:var(--muted); text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>小小新之助资源库 · 后台</h1>
+    <span style="flex:1"></span>
+    <a class="back" href="./">返回首页</a>
+  </div>
+  <p class="sub">改提示词 → 点保存 → 约 1 分钟线上生效。不用再下载、上传文件。</p>
+
+  <div class="card">
+    <label>GitHub Token（只存在你自己的浏览器里）</label>
+    <input type="password" id="token" placeholder="粘贴 github_pat_... 或 ghp_...">
+    <div class="row">
+      <button class="btn btn-yellow" id="saveToken">保存 Token</button>
+      <button class="btn" id="clearToken">清除</button>
+      <span class="status" id="tokenStatus">未配置</span>
+    </div>
+    <details>
+      <summary>没有 Token？点这里看怎么弄（只做一次）</summary>
+      <ol>
+        <li>手机浏览器打开 <a href="https://github.com/settings/tokens/new?scopes=repo&description=xxzs-admin" target="_blank" rel="noopener">github.com/settings/tokens/new（自动勾好 repo）</a>，登录你的 GitHub 账号</li>
+        <li>Note 随便写（如 xxzs-admin），Expiration 想省事选 No expiration（或 90 天）</li>
+        <li>确认勾选了 <b>repo</b> → 点最下面绿色按钮 <b>Generate token</b></li>
+        <li>复制生成的 token（只显示一次），回到这里粘贴 → 保存 Token</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="card" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+    <button class="btn btn-pink" id="loadBtn">从 GitHub 读取线上内容</button>
+    <span class="status" id="loadStatus">未加载</span>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="card" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+    <button class="btn btn-pink" id="saveAll">保存全部到 GitHub</button>
+    <span class="status" id="saveStatus"></span>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="videos.js"></script>
+<script>
+const OWNER = "fangwei-rp", REPO = "bilibilli-helper", BRANCH = "main";
+const TOKEN_KEY = "xxzs_gh_token";
+const $ = function (s) { return document.querySelector(s); };
+const $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+let token = "";
+try { token = localStorage.getItem(TOKEN_KEY) || ""; } catch (e) {}
+let videos = Array.isArray(window.VIDEOS) ? window.VIDEOS : [];
+let prompts = {};
+
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+}
+
+function b64encode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function b64decode(b64) {
+  const bin = atob(String(b64).replace(/\n/g, ""));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+async function gh(method, path, body) {
+  const res = await fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/" + path, {
+    method: method,
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) throw new Error((data && data.message) || ("HTTP " + res.status));
+  return data;
+}
+
+/* 解析 content.txt：头部 + 每个视频的提示词 */
+function parseBlocks(text) {
+  const parts = String(text || "").split(/^=== 视频.*$/m);
+  const head = parts[0];
+  const promptsOut = {};
+  for (let i = 1; i < parts.length; i++) {
+    const lines = parts[i].split("\n");
+    let bvid = "", inPrompt = false, buf = [];
+    for (let j = 0; j < lines.length; j++) {
+      const raw = lines[j];
+      const tr = raw.trim();
+      if (!inPrompt) {
+        const m = raw.match(/^([^:：]+)[:：]\s*(.*)$/);
+        if (!m) continue;
+        const k = m[1].trim();
+        if (k === "B站号" || k.toLowerCase() === "bvid") bvid = m[2].trim();
+        else if (k === "提示词") { inPrompt = true; if (m[2].trim()) buf.push(m[2].trim()); }
+      } else if (tr) {
+        buf.push(raw);
+      }
+    }
+    if (bvid) promptsOut[bvid] = buf.join("\n").trim();
+  }
+  return { head: head, prompts: promptsOut };
+}
+
+function buildContent(head, vids, pr) {
+  let h = String(head || "").replace(/\s+$/, "");
+  if (h) h += "\n\n";
+  const blocks = vids.map(function (v) {
+    const t = String(pr[v.bvid] || "").trim();
+    return "=== 视频\nB站号：" + v.bvid + "\n提示词名称：\n提示词：\n" + (t ? t + "\n" : "");
+  }).join("\n");
+  return h + blocks;
+}
+
+function renderList() {
+  $("#list").innerHTML = videos.map(function (v) {
+    return '<div class="vcard" data-bvid="' + v.bvid + '">' +
+      '<div class="vhead"><span class="vtag">' + (v.cat || "") + '</span>' +
+        '<div><div class="vt">' + v.title + '</div><div class="vbv">' + v.bvid + ' · ' + (v.date || "") + '</div></div>' +
+      '</div>' +
+      '<label>提示词正文（复制后直接发给千问办公）</label>' +
+      '<textarea data-p="' + v.bvid + '" placeholder="在这里粘贴这一期的提示词…">' + (prompts[v.bvid] || "").replace(/</g, "&lt;") + '</textarea>' +
+    '</div>';
+  }).join("");
+}
+
+function setStatus(id, text, ok) {
+  const el = $(id); if (!el) return;
+  el.textContent = text;
+  el.className = "status" + (ok ? " ok" : "");
+}
+
+async function loadContent() {
+  if (!token) { setStatus("#loadStatus", "先在上面填 Token"); return; }
+  setStatus("#loadStatus", "读取中…");
+  try {
+    const meta = await gh("GET", "contents/content.txt?ref=" + BRANCH);
+    const text = b64decode(meta.content);
+    const parsed = parseBlocks(text);
+    prompts = parsed.prompts || {};
+    renderList();
+    setStatus("#loadStatus", "已读取线上 content.txt（" + videos.length + " 个视频）", true);
+  } catch (e) {
+    setStatus("#loadStatus", "读取失败：" + e.message);
+  }
+}
+
+async function saveAll() {
+  if (!token) { toast("先填 Token"); return; }
+  const btn = $("#saveAll"); btn.disabled = true; btn.textContent = "保存中…";
+  setStatus("#saveStatus", "保存中…");
+  try {
+    // 先拿最新 sha 和当前线上内容（保留头部配置）
+    const meta = await gh("GET", "contents/content.txt?ref=" + BRANCH);
+    const cur = b64decode(meta.content);
+    const parsed = parseBlocks(cur);
+    // 收集页面上的提示词
+    $$("#list textarea").forEach(function (ta) {
+      prompts[ta.getAttribute("data-p")] = ta.value;
+    });
+    const text = buildContent(parsed.head, videos, prompts);
+    await gh("PUT", "contents/content.txt", {
+      message: "更新提示词",
+      content: b64encode(text),
+      sha: meta.sha,
+      branch: BRANCH
+    });
+    setStatus("#saveStatus", "已保存！约 1 分钟后线上生效", true);
+    toast("已保存到 GitHub ✅");
+  } catch (e) {
+    setStatus("#saveStatus", "保存失败：" + e.message);
+    toast("保存失败：" + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = "保存全部到 GitHub";
+  }
+}
+
+function refreshTokenUI() {
+  $("#token").value = token;
+  setStatus("#tokenStatus", token ? "已配置 ✓" : "未配置", !!token);
+}
+
+function bind() {
+  $("#saveToken").onclick = function () {
+    token = $("#token").value.trim();
+    try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+    refreshTokenUI();
+    if (token) { toast("Token 已保存"); loadContent(); }
+  };
+  $("#clearToken").onclick = function () {
+    token = "";
+    try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    refreshTokenUI();
+    toast("已清除");
+  };
+  $("#loadBtn").onclick = loadContent;
+  $("#saveAll").onclick = saveAll;
+}
+
+(function init() {
+  refreshTokenUI();
+  renderList();
+  bind();
+  if (token) loadContent();
+})();
+</script>
+</body>
+</html>
