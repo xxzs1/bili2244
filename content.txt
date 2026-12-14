@@ -33,7 +33,7 @@ macOS下载：https://assets.qwenwork.cn/release/latest/qwenworkcn-darwin-arm64.
 # ---------------- 推广渠道（矩阵多账号用） ----------------
 # 格式：渠道：渠道名|Windows链接|macOS链接（macOS没有就留空，会继续用上面的官方dmg）
 # 可以写多行，每行一个渠道
-渠道：任推帮|https://assets.qwenwork.cn/release/latest/qwenworkcn-setup-x64.exe?response-content-disposition=attachment%3Bfilename%3Dqwenworkcn-rentuibangdownload2668_setup-x64.exe|
+渠道：任推帮|https://assets.qwenwork.cn/release/latest/qwenworkcn-setup-x64.exe?response-content-disposition=attachment%3Bfilename%3Dqwenworkcn-rentuibangdownload2668_setup-x64.exe|https://qwenwork-growth.dingtalk.com/attribution/mac/download?utm_source=rentuibang&utm_content=macload251
 # 账号归属渠道：B站UID=渠道名，多个账号用逗号隔开（不写=不归因任何渠道）
 账号渠道：1441179396=任推帮
 # 账号标识（链接里用的名字，字母数字，不要用UID；格式：标识=UID，多个用逗号隔开）
