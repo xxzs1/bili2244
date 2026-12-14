@@ -1,6 +1,6 @@
-/* 同步 B站视频列表 → videos.json
-   用法：node sync.js            （读取 config.json 里的 uid）
-        BILI_UID=12345 node sync.js
+/* 同步 B站视频列表 → videos.json / videos.js
+   支持多账号矩阵：BILI_UID 或 content.txt 里的「B站UID：」用英文逗号分隔多个 UID
+   用法：node sync.js
 */
 const fs = require('fs');
 const path = require('path');
@@ -9,23 +9,25 @@ const crypto = require('crypto');
 const md5 = (s) => crypto.createHash('md5').update(s).digest('hex');
 const UA = 'Mozilla/5.0 BiliDroid/7.40.0 (bbcallen@gmail.com) os/android';
 
-function readUid() {
-  if (process.env.BILI_UID) return String(process.env.BILI_UID).trim();
-  try {
-    const t = fs.readFileSync(path.join(__dirname, 'content.txt'), 'utf8');
-    const m = t.match(/^B站UID[:：]\s*(\d+)/m);
-    if (m) return m[1];
-  } catch (e) {}
-  const cfg = readConfig();
-  return String(cfg.uid || '').trim();
+function readConfig() {
+  try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8')); } catch (e) { return {}; }
 }
 
-function readConfig() {
-  try {
-    return JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
-  } catch (e) {
-    return {};
+function readUids() {
+  let raw = '';
+  if (process.env.BILI_UID) raw = process.env.BILI_UID;
+  if (!raw) {
+    try {
+      const t = fs.readFileSync(path.join(__dirname, 'content.txt'), 'utf8');
+      const m = t.match(/^B站UID[:：]\s*(.+)$/m);
+      if (m) raw = m[1];
+    } catch (e) {}
   }
+  if (!raw) {
+    const cfg = readConfig();
+    raw = Array.isArray(cfg.uid) ? cfg.uid.join(',') : String(cfg.uid || '');
+  }
+  return [...new Set(String(raw).split(/[,，\s]+/).map((x) => x.trim()).filter((x) => /^\d+$/.test(x)))];
 }
 
 async function getJSON(url) {
@@ -65,51 +67,60 @@ function toDate(ctime) {
 
 (async () => {
   const cfg = readConfig();
-  const uid = readUid();
-  if (!uid || !/^\d+$/.test(uid)) {
-    console.log('未配置 UID：请在 config.json 里填 "uid"，或设置环境变量 BILI_UID。跳过。');
+  const uids = readUids();
+  if (!uids.length) {
+    console.log('未配置 UID：在 content.txt 的「B站UID：」后面填，多个用英文逗号隔开。跳过。');
     process.exit(0);
   }
   const maxPages = Math.max(1, parseInt(cfg.pages || '3', 10) || 3);
   const seen = new Set();
   const out = [];
-  let next = null;
 
-  for (let i = 0; i < maxPages; i++) {
-    const data = await fetchPage(uid, next);
-    if (!data || data.code !== 0 || !data.data) {
-      console.error('接口返回异常：', data && data.code, data && data.message);
-      break;
+  for (const uid of uids) {
+    let next = null;
+    for (let i = 0; i < maxPages; i++) {
+      let data;
+      try { data = await fetchPage(uid, next); }
+      catch (e) { console.error('拉取失败 UID=' + uid + '：' + e.message); break; }
+      if (!data || data.code !== 0 || !data.data) {
+        console.error('接口返回异常 UID=' + uid + '：', data && data.code, data && data.message);
+        break;
+      }
+      const items = data.data.item || [];
+      for (const it of items) {
+        const bvid = it.bvid;
+        if (!bvid || seen.has(bvid)) continue;
+        if (it.goto && it.goto !== 'av') continue;
+        seen.add(bvid);
+        out.push({
+          bvid: bvid,
+          mid: String(uid),
+          author: String(it.author || '').trim(),
+          title: String(it.title || '').trim(),
+          cat: String(it.tname || '').trim() || '其他',
+          play: Number(it.play) || 0,
+          date: toDate(it.ctime),
+          cover: String(it.cover || '').replace(/^http:/, 'https:'),
+        });
+      }
+      next = data.data.next;
+      if (!next) break;
     }
-    const items = data.data.item || [];
-    for (const it of items) {
-      const bvid = it.bvid;
-      if (!bvid || seen.has(bvid)) continue;
-      if (it.goto && it.goto !== 'av') continue;
-      seen.add(bvid);
-      out.push({
-        bvid,
-        title: String(it.title || '').trim(),
-        cat: String(it.tname || '').trim() || '其他',
-        play: Number(it.play) || 0,
-        date: toDate(it.ctime),
-        cover: String(it.cover || '').replace(/^http:/, 'https:'),
-      });
-    }
-    next = data.data.next;
-    if (!next) break;
   }
 
   out.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   const file = path.join(__dirname, 'videos.json');
   const prev = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   const now = JSON.stringify(out, null, 2) + '\n';
-  if (prev === now) {
-    console.log('无变化，共 ' + out.length + ' 个视频');
+  const jsNow = 'window.VIDEOS = ' + JSON.stringify(out, null, 2) + ';\n';
+  const jsFile = path.join(__dirname, 'videos.js');
+  const prevJs = fs.existsSync(jsFile) ? fs.readFileSync(jsFile, 'utf8') : '';
+  if (prev === now && prevJs === jsNow) {
+    console.log('无变化，共 ' + out.length + ' 个视频（' + uids.length + ' 个账号）');
   } else {
     fs.writeFileSync(file, now);
-    fs.writeFileSync(path.join(__dirname, 'videos.js'), 'window.VIDEOS = ' + JSON.stringify(out, null, 2) + ';\n');
-    console.log('已更新 videos.json，共 ' + out.length + ' 个视频');
+    fs.writeFileSync(jsFile, jsNow);
+    console.log('已更新，共 ' + out.length + ' 个视频（' + uids.length + ' 个账号）');
   }
 })().catch((e) => {
   console.error('同步失败：', e && e.message);

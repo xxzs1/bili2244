@@ -209,6 +209,7 @@
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     min-height: 2.94em;
   }
+  .card-author { font-size: .68rem; font-weight: 700; color: var(--muted); margin-top: -3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .card-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; font-size: .75rem; font-weight: 700; color: var(--muted); }
   .platform-tag {
     padding: 1px 7px; border: 2px solid var(--ink); border-radius: 5px;
@@ -427,7 +428,7 @@
   <!-- ============ 领取方式 ============ -->
   <div class="guide">
     <span class="guide-ic">✓</span>
-    <span><b>领取方式：</b>在 B 站关注 <b id="guideAuthor">小小新之助</b>，给对应视频 <b>点赞、投币、收藏</b> 任意完成 3 项，回来点亮进度即可领取配套提示词；再下载 <b>千问办公</b>，按提示词自己上手操作～
+    <span><b>领取方式：</b>在 B 站关注<b>对应 UP 主</b>，给对应视频 <b>点赞、投币、收藏</b> 任意完成 3 项，回来点亮进度即可领取配套提示词；再下载 <b>千问办公</b>，按提示词自己上手操作～</span>
   </div>
 
   <!-- ============ 列表头 ============ -->
@@ -463,7 +464,7 @@
       <a href="#">失效反馈</a>
       <a id="footBili" href="https://space.bilibili.com/" target="_blank" rel="noopener">B站主页</a>
     </div>
-    <div>© 2026 小小新之助资源库 · 视频配套提示词索引，仅供学习交流</div>
+    <div id="footText">© 2026 小小新之助资源库 · 视频配套提示词索引，仅供学习交流</div>
   </footer>
 </div>
 
@@ -622,7 +623,7 @@ function parseContent(text) {
     "站点名称": "name", "作者": "author", "b站主页": "biliHome", "头像文字": "mark",
     "主标题": "heroHl", "主标题强调": "heroStrong", "副标题": "heroDesc",
     "千问办公名称": "appName", "千问办公介绍": "tip", "千问办公活动": "note",
-    "windows下载": "win", "macos下载": "mac", "统计接口": "statsUrl"
+    "windows下载": "win", "macos下载": "mac", "统计接口": "statsUrl", "账号昵称": "accountNames", "渠道": "channels", "账号渠道": "accountChannels", "账号标识": "accountSlugs"
   };
   let mode = "global";
   let cur = null;
@@ -659,8 +660,13 @@ function parseContent(text) {
     if (mode === "global") {
       const key = G[p.k];
       if (key) {
-        if (key === "appName" || key === "tip" || key === "note" || key === "win" || key === "mac") result.download[key] = p.v;
-        else result.site[key] = p.v;
+        if (key === "channels" || key === "accountChannels") {
+          result.site[key] = result.site[key] ? result.site[key] + "\n" + p.v : p.v;
+        } else if (key === "appName" || key === "tip" || key === "note" || key === "win" || key === "mac") {
+          result.download[key] = p.v;
+        } else {
+          result.site[key] = p.v;
+        }
       }
       continue;
     }
@@ -728,6 +734,8 @@ function applyContent(data, videos) {
     ITEMS = videos.map(function (v) {
       return {
         bvid: v.bvid || "",
+        mid: v.mid || "",
+        author: v.author || "",
         title: v.title || "",
         cat: v.cat || "其他",
         play: v.play || 0,
@@ -773,6 +781,21 @@ function esc(s) {
   });
 }
 function biliUrl(it) { return "https://www.bilibili.com/video/" + it.bvid; }
+function accountNameMap() {
+  const map = {};
+  if (SITE.accountNames) {
+    String(SITE.accountNames).split(/[,，;；]/).forEach(function (pair) {
+      const kv = pair.split(/[=:：]/);
+      if (kv.length >= 2 && kv[0].trim()) map[kv[0].trim()] = kv.slice(1).join("=").trim();
+    });
+  }
+  return map;
+}
+function authorOf(it) {
+  const m = accountNameMap();
+  return (it.mid && m[it.mid]) || it.author || SITE.author || "";
+}
+function spaceUrlOf(it) { return it.mid ? "https://space.bilibili.com/" + it.mid : SITE.biliHome; }
 function catGrad(c) { return CAT_GRAD[c] || CAT_GRAD["其他"]; }
 function catIcon(c) { return CAT_ICON[c] || "📦"; }
 function fmtPlay(n) {
@@ -884,6 +907,7 @@ function renderList() {
       coverHTML(it) +
       '<div class="card-info">' +
         '<h3 class="card-name">' + esc(it.title) + "</h3>" +
+        '<div class="card-author">UP · ' + esc(authorOf(it)) + "</div>" +
         '<div class="card-row">' +
           "<span>▶ " + fmtPlay(it.play) + "</span>" +
           "<span>" + esc(shortDate(it.date)) + "</span>" +
@@ -940,7 +964,7 @@ function promptsHtml(it) {
       return '<div class="prompt">' +
         '<div class="prompt-head">' +
           '<span class="res-ic">TXT</span>' +
-          '<b>' + esc(p.name || "提示词 " + (i + 1)) + "</b>" +
+          '<b>' + esc(p.name || "提示词") + "</b>" +
           '<button class="mini" type="button" data-copy="' + esc(text) + '">复制</button>' +
         "</div>" +
         '<div class="prompt-text">' + esc(text) + "</div>" +
@@ -1174,7 +1198,7 @@ function renderModal(bvid) {
       '<button class="btn btn-pink check-btn" type="button" id="mCheck">检测我的三连</button>' +
       '<div class="check-msg" id="mCheckMsg"></div>' +
       '<div class="bili-links">' +
-        '<a class="mini" href="' + esc(SITE.biliHome) + '" target="_blank" rel="noopener">去关注 UP 主 ↗</a>' +
+        '<a class="mini" href="' + esc(spaceUrlOf(it)) + '" target="_blank" rel="noopener">去关注 UP 主 ↗</a>' +
         '<a class="mini mini-pink" href="' + esc(biliUrl(it)) + '" target="_blank" rel="noopener">去视频页三连 ↗</a>' +
       "</div>" +
       '<div class="locked-box">🔒 检测通过后显示 <b>' + (it.prompts ? it.prompts.length : 0) + "</b> 个提示词 + 千问办公下载</div>";
@@ -1187,6 +1211,7 @@ function renderModal(bvid) {
       '<div style="flex:1;min-width:0">' +
         "<h2>" + esc(it.title) + "</h2>" +
         '<div class="meta">' +
+          "<span>UP · " + esc(authorOf(it)) + "</span>" +
           "<span>" + esc(it.cat) + "</span>" +
           "<span>▶ " + fmtPlay(it.play) + "</span>" +
           "<span>" + esc(it.date) + "</span>" +
@@ -1286,24 +1311,86 @@ function bind() {
 }
 
 /* ---------- 初始化 ---------- */
+function currentUid() {
+  let p = "";
+  try {
+    const sp = new URLSearchParams(location.search);
+    p = sp.get("from") || sp.get("u") || sp.get("mid") || sp.get("uid") || "";
+  } catch (e) {}
+  if (!p) return "";
+  if (/^\d+$/.test(p)) return p;
+  const map = {};
+  String(SITE.accountSlugs || "").split(/[,，;；]+/).forEach(function (pair) {
+    const kv = pair.split(/[=:：]/);
+    if (kv.length >= 2 && kv[0].trim()) map[kv[0].trim().toLowerCase()] = kv[1].trim();
+  });
+  return map[p.toLowerCase()] || "";
+}
+
+function applyChannel(uid) {
+  if (!uid) return;
+  const rawCh = String(SITE.channels || "");
+  const rawAcc = String(SITE.accountChannels || "");
+  const map = {};
+  rawCh.split(/\n+/).forEach(function (line) {
+    const t = line.trim();
+    if (!t) return;
+    const parts = t.split("|");
+    const name = (parts[0] || "").trim();
+    if (!name) return;
+    map[name] = { win: (parts[1] || "").trim(), mac: (parts[2] || "").trim() };
+  });
+  let ch = "";
+  rawAcc.split(/[\n,，;；]+/).forEach(function (pair) {
+    const kv = pair.split(/[=:：]/);
+    if (kv.length >= 2 && kv[0].trim() === String(uid)) ch = kv.slice(1).join("=").trim();
+  });
+  if (!ch || !map[ch]) return;
+  if (map[ch].win) DOWNLOAD.win = map[ch].win;
+  if (map[ch].mac) DOWNLOAD.mac = map[ch].mac;
+  SITE.channelName = ch;
+}
+
+function applyAccountBranding() {
+  const uid = currentUid();
+  if (!uid) return;
+  let name = accountNameMap()[String(uid)] || "";
+  if (!name) {
+    const v = ITEMS.filter(function (x) { return String(x.mid) === String(uid); })[0];
+    if (v && v.author) name = v.author;
+  }
+  if (!name) return;
+  SITE.name = name + "资源库";
+  SITE.author = name;
+  SITE.mark = name.charAt(0);
+  SITE.biliHome = "https://space.bilibili.com/" + uid;
+}
+
 (function init() {
   async function boot() {
     try {
       const data = await loadContent();
       const videos = await loadVideos();
       applyContent(data, videos);
+      applyChannel(currentUid());
+      applyAccountBranding();
     } catch (e) {}
 
     document.title = SITE.name;
     $("#brandName").textContent = SITE.name;
     $("#brandMark").textContent = SITE.mark;
-    $("#guideAuthor").textContent = SITE.author;
+    const _ga = $("#guideAuthor"); if (_ga) _ga.textContent = SITE.author;
     $("#heroHl").textContent = SITE.heroHl;
     $("#heroStrong").textContent = SITE.heroStrong;
     $("#heroDesc").textContent = SITE.heroDesc;
     $("#biliHome").href = SITE.biliHome;
     $("#heroBili").href = SITE.biliHome;
     $("#footBili").href = SITE.biliHome;
+
+    const _foot = $("#footText");
+    if (_foot) _foot.textContent = "© 2026 " + SITE.name + " · 视频配套提示词索引，仅供学习交流";
+    const _md = document.querySelector('meta[name="description"]');
+    if (_md) _md.setAttribute("content", SITE.name + "，B站视频配套提示词整理，三连解锁后配合千问办公使用。");
 
     renderAll(); bind();
   }

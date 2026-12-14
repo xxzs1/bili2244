@@ -12,7 +12,10 @@
 站点名称：小小新之助资源库
 作者：小小新之助
 B站主页：https://space.bilibili.com/3707048210467334
-B站UID：3707048210467334
+# 多账号矩阵：多个 UID 用英文逗号隔开，例如 3707048210467334,123456789
+B站UID：3707048210467334,1441179396
+# 账号昵称（可选）：给某个 UID 起个顺口的名字，格式 362790083=小X；多个用逗号隔开。不填就用该UP的B站昵称
+账号昵称：3707048210467334=小小新之助,1441179396=拽兔实用分享
 头像文字：新
 主标题：视频同款资源
 主标题强调：都在这里！
@@ -26,6 +29,16 @@ Windows下载：https://assets.qwenwork.cn/release/latest/qwenworkcn-setup-x64.e
 macOS下载：https://assets.qwenwork.cn/release/latest/qwenworkcn-darwin-arm64.dmg
 # 半真实检测接口：部署 worker.js 后把 Worker 地址填这里，例如 https://xxx.workers.dev
 统计接口：
+
+# ---------------- 推广渠道（矩阵多账号用） ----------------
+# 格式：渠道：渠道名|Windows链接|macOS链接（macOS没有就留空，会继续用上面的官方dmg）
+# 可以写多行，每行一个渠道
+渠道：任推帮|https://assets.qwenwork.cn/release/latest/qwenworkcn-setup-x64.exe?response-content-disposition=attachment%3Bfilename%3Dqwenworkcn-rentuibangdownload2668_setup-x64.exe|
+# 账号归属渠道：B站UID=渠道名，多个账号用逗号隔开（不写=不归因任何渠道）
+账号渠道：1441179396=任推帮
+# 账号标识（链接里用的名字，字母数字，不要用UID；格式：标识=UID，多个用逗号隔开）
+# 链接写法：https://xxzs1.github.io/bili2244/?from=标识
+账号标识：xiaoxiao=3707048210467334,zhuaitu=1441179396
 
 # ---------------- 视频提示词（视频信息自动同步，这里只填提示词） ----------------
 # ---------------- 复制这段加新视频，去掉行首的 # ----------------

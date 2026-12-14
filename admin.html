@@ -107,7 +107,7 @@
 
 <script src="videos.js"></script>
 <script>
-const OWNER = "fangwei-rp", REPO = "bilibilli-helper", BRANCH = "main";
+const OWNER = "xxzs1", REPO = "bili2244", BRANCH = "main";
 const TOKEN_KEY = "xxzs_gh_token";
 const $ = function (s) { return document.querySelector(s); };
 const $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -191,7 +191,7 @@ function renderList() {
   $("#list").innerHTML = videos.map(function (v) {
     return '<div class="vcard" data-bvid="' + v.bvid + '">' +
       '<div class="vhead"><span class="vtag">' + (v.cat || "") + '</span>' +
-        '<div><div class="vt">' + v.title + '</div><div class="vbv">' + v.bvid + ' · ' + (v.date || "") + '</div></div>' +
+        '<div><div class="vt">' + v.title + '</div><div class="vbv">' + v.bvid + ' · ' + (v.date || "") + (v.author ? ' · UP ' + v.author : '') + '</div></div>' +
       '</div>' +
       '<label>提示词正文（复制后直接发给千问办公）</label>' +
       '<textarea data-p="' + v.bvid + '" placeholder="在这里粘贴这一期的提示词…">' + (prompts[v.bvid] || "").replace(/</g, "&lt;") + '</textarea>' +
