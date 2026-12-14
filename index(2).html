@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7f7">
+<meta name="description" content="小小新之助资源库，B站视频配套提示词整理，三连解锁后配合千问办公使用。">
+<title>小小新之助资源库</title>
+<style>
+  :root {
+    --ink: #171717;
+    --muted: #50545a;
+    --paper: #fff;
+    --cyan: #00aeec;
+    --pink: #ff6699;
+    --pink-deep: #e04a82;
+    --pink-soft: #ffe4ed;
+    --yellow: #ffef00;
+    --green: #17663e;
+    --line: 3px solid var(--ink);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { min-height: 100%; }
+  body {
+    background-color: #f4f7f7;
+    background-image: radial-gradient(#b9cbd2 1px, transparent 1px);
+    background-size: 16px 16px;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    padding-bottom: 36px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; padding: 0; }
+  input { font: inherit; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+  /* ============ 顶栏 ============ */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    width: 40px; height: 40px; flex: none; border-radius: 50%;
+    border: 2px solid var(--ink); background: var(--yellow);
+    display: grid; place-items: center; font-weight: 900; font-size: 18px;
+    box-shadow: 2px 2px var(--ink); overflow: hidden;
+  }
+  .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .brand-name { font-weight: 900; font-size: 1.12rem; letter-spacing: .2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-link {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    min-height: 40px; padding: 6px 13px; border: var(--line); border-radius: 5px;
+    background: #fff; font-size: .8125rem; font-weight: 800;
+    box-shadow: 3px 3px var(--ink); white-space: nowrap;
+    transition: transform .14s, box-shadow .14s;
+  }
+  .top-link:hover { transform: translate(-1px, -2px); box-shadow: 5px 5px var(--ink); }
+  .top-link:active { transform: translate(2px, 2px); box-shadow: 0 0 var(--ink); }
+
+  /* ============ 通用按钮 ============ */
+  .btn {
+    min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 8px 16px; border: var(--line); border-radius: 5px;
+    background: #fff; color: var(--ink); font-size: .875rem; font-weight: 800;
+    box-shadow: 3px 3px var(--ink); white-space: nowrap;
+    transition: transform .14s, box-shadow .14s, background-color .14s;
+  }
+  .btn:hover { transform: translate(-1px, -2px); box-shadow: 5px 5px var(--ink); background: #fff9b5; }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 0 0 var(--ink); }
+  .btn-yellow { background: var(--yellow); }
+  .btn-yellow:hover { background: #fff35c; }
+  .btn-pink { background: var(--pink); }
+  .btn-pink:hover { background: #ff7aa7; }
+  .btn-cyan { background: var(--cyan); }
+  .btn-cyan:hover { background: #26bdf2; }
+
+  /* ============ Hero ============ */
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    border: var(--line); border-radius: 16px; background: var(--cyan);
+    box-shadow: 5px 6px var(--ink); padding: 22px 18px 18px;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: repeating-conic-gradient(from 10deg at 80% 40%, transparent 0deg 11deg, rgba(255,255,255,.42) 11deg 13deg, transparent 13deg 25deg);
+  }
+  .hero::after {
+    content: ''; position: absolute; z-index: -1; width: 220px; height: 160px; right: -30px; top: -30px;
+    background-image: radial-gradient(var(--ink) 2px, transparent 2px); background-size: 12px 12px;
+    transform: rotate(-12deg); opacity: .85;
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero h1 {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 20px 10px;
+    font-size: clamp(1.55rem, 7.4vw, 3.1rem); font-weight: 900; line-height: 1.16; letter-spacing: -.5px;
+  }
+  .hero h1 .hl { line-height: 1.2;
+    padding: 1px 10px 5px 8px; background: var(--yellow); color: #111;
+    transform: rotate(-2.5deg); box-shadow: 4px 4px var(--ink);
+  }
+  .hero h1 strong {
+    color: #fff; font-weight: 900;
+    -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill;
+    text-shadow: 4px 4px var(--pink), 6px 6px var(--ink);
+    transform: rotate(-1deg);
+  }
+  .hero-desc {
+    display: inline-block; margin-top: 14px; padding: 5px 10px;
+    background: rgba(233,250,255,.86); border: 1px solid rgba(255,255,255,.7); border-radius: 8px;
+    color: #0a3449; font-size: .8125rem; font-weight: 600; max-width: 100%;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+  .hero-counts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 15px; font-size: .8125rem; font-weight: 700; color: #0a3449; }
+  .hero-counts span { border-bottom: 1px solid rgba(10,52,73,.45); white-space: nowrap; }
+  .hero-counts b { font-size: 1.15rem; font-weight: 900; }
+
+  /* ============ 领取方式 ============ */
+  .guide {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin: 16px 0 0; padding: 12px 13px;
+    background: #fff; border: var(--line); border-radius: 8px;
+    box-shadow: 4px 4px var(--ink); font-size: .8125rem; line-height: 1.65;
+  }
+  .guide-ic {
+    flex: none; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--green); color: #fff; display: grid; place-items: center;
+    font-size: 13px; font-weight: 900; margin-top: 1px;
+  }
+  .guide b { font-weight: 900; }
+
+  /* ============ 列表标题 + 搜索 ============ */
+  .section-head {
+    display: flex; flex-direction: column; gap: 10px; margin: 22px 0 12px;
+    scroll-margin-top: 12px;
+  }
+  .head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .section-title {
+    font-weight: 900; font-size: 1.35rem; padding: 0 4px;
+    background: linear-gradient(transparent 58%, var(--yellow) 58%);
+  }
+  .result-count { font-size: .78rem; color: var(--muted); font-weight: 700; }
+  .search-box { position: relative; }
+  .search-box input {
+    width: 100%; min-height: 44px; padding: 10px 12px 10px 38px;
+    border: 2px solid var(--ink); border-radius: 5px; background: #fff;
+    color: var(--ink); font-size: .875rem; outline: none;
+  }
+  .search-box input::placeholder { color: var(--muted); }
+  .search-box input:focus { box-shadow: 3px 3px var(--cyan); }
+  .search-box .ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; pointer-events: none; }
+
+  /* ============ 筛选 ============ */
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .chip {
+    flex: 0 0 auto; padding: 7px 13px; border: 2px solid var(--ink); border-radius: 5px;
+    background: #fff; font-size: .8125rem; font-weight: 700; color: var(--ink);
+    box-shadow: 3px 3px var(--ink); white-space: nowrap;
+    transition: transform .14s, box-shadow .14s, background .14s;
+  }
+  .chip:hover { transform: translate(-1px, -2px); box-shadow: 5px 5px var(--ink); background: #fff9b5; }
+  .chip.active { background: var(--yellow); }
+  .sorts { display: inline-flex; gap: 8px; margin-left: auto; }
+  .sort-btn {
+    padding: 6px 12px; border: 2px solid var(--ink); border-radius: 5px;
+    background: #fff; font-size: .8125rem; font-weight: 700; color: var(--muted);
+    box-shadow: 2px 2px var(--ink); transition: transform .14s, box-shadow .14s;
+  }
+  .sort-btn:hover { transform: translate(-1px, -2px); box-shadow: 3px 3px var(--ink); }
+  .sort-btn.active { background: var(--yellow); color: var(--ink); }
+
+  /* ============ 网格 ============ */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .card {
+    display: flex; flex-direction: column; background: #fff;
+    border: var(--line); border-radius: 6px; overflow: hidden;
+    box-shadow: 4px 4px var(--ink);
+    transition: transform .18s, box-shadow .18s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 4px 7px var(--ink); }
+  .cover {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+    border-bottom: var(--line); display: grid; place-items: center;
+    background: linear-gradient(140deg, var(--c1), var(--c2));
+  }
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cover .ph {
+    position: relative; font-size: 46px; line-height: 1;
+    filter: drop-shadow(0 6px 0 rgba(0,0,0,.25));
+  }
+  .cover .ph-text {
+    position: absolute; right: 8px; bottom: 6px; font-size: 34px; font-weight: 900;
+    color: rgba(255,255,255,.28); line-height: 1; letter-spacing: -2px; pointer-events: none;
+  }
+  .cover .tag-cat {
+    position: absolute; left: 8px; top: 8px; padding: 1px 8px;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 5px;
+    font-size: 11px; font-weight: 800; box-shadow: 2px 2px var(--ink); z-index: 2;
+  }
+  .cover .tag-play {
+    position: absolute; left: 8px; bottom: 8px; z-index: 2;
+    padding: 2px 8px; border-radius: 4px; background: rgba(0,0,0,.72); color: #fff;
+    font-size: 11px; font-weight: 700;
+  }
+  .card-info { padding: 13px 14px 12px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .card-name {
+    font-size: .98rem; font-weight: 900; line-height: 1.5;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    min-height: 2.94em;
+  }
+  .card-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; font-size: .75rem; font-weight: 700; color: var(--muted); }
+  .platform-tag {
+    padding: 1px 7px; border: 2px solid var(--ink); border-radius: 5px;
+    font-size: .7rem; font-weight: 800; background: var(--pink-soft); color: #772346;
+  }
+  .card-res-count { margin-left: auto; color: #772346; font-weight: 800; }
+  .card-actions { display: flex; border-top: var(--line); margin-top: auto; }
+  .card-actions button {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 11px 4px; font-size: .8125rem; font-weight: 800; transition: background .15s;
+  }
+  .act-watch { background: #fff; }
+  .act-watch:hover { background: #fff9b5; }
+  .act-claim { background: var(--pink); }
+  .act-claim:hover { background: #ff7aa7; }
+  .card-actions button + button { border-left: var(--line); }
+
+  /* ============ 展开更多 ============ */
+  .more { text-align: center; margin: 22px 0 6px; }
+  .more button {
+    padding: 10px 24px; border: 2px solid var(--ink); border-radius: 5px;
+    background: #fff; font-size: .875rem; font-weight: 800;
+    box-shadow: 3px 3px var(--ink); transition: transform .14s, box-shadow .14s;
+  }
+  .more button:hover { transform: translate(-1px, -2px); box-shadow: 5px 5px var(--ink); background: #fff9b5; }
+  .empty { text-align: center; padding: 50px 16px; color: var(--muted); font-size: .875rem; font-weight: 700; }
+
+  /* ============ 页脚 ============ */
+  .footer { text-align: center; padding: 26px 16px 10px; color: var(--muted); font-size: .78rem; font-weight: 700; line-height: 1.9; }
+  .footer .links { display: flex; justify-content: center; gap: 16px; margin-bottom: 4px; }
+  .footer a:hover { color: var(--pink-deep); }
+
+  /* ============ 弹窗 ============ */
+  .overlay {
+    position: fixed; inset: 0; z-index: 100; padding: 16px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(15, 15, 15, .58);
+    opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s;
+  }
+  .overlay.show { opacity: 1; visibility: visible; }
+  .modal {
+    position: relative; width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto;
+    background: #fff; border: var(--line); border-radius: 10px;
+    box-shadow: 6px 6px var(--ink);
+    transform: translateY(12px) scale(.985); transition: transform .2s ease;
+  }
+  .overlay.show .modal { transform: none; }
+  .modal-close {
+    position: absolute; top: 10px; right: 10px; z-index: 3;
+    width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 6px;
+    background: #fff; font-size: 16px; font-weight: 900; box-shadow: 2px 2px var(--ink);
+  }
+  .modal-head { display: flex; gap: 12px; align-items: center; padding: 16px 16px 14px; border-bottom: var(--line); }
+  .modal-thumb {
+    flex: none; width: 92px; height: 58px; border: 2px solid var(--ink); border-radius: 6px;
+    display: grid; place-items: center; font-size: 26px;
+    background: linear-gradient(140deg, var(--c1), var(--c2));
+  }
+  .modal-head h2 { font-size: .98rem; font-weight: 900; line-height: 1.45; padding-right: 26px; }
+  .modal-head .meta { margin-top: 5px; font-size: .75rem; font-weight: 700; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .modal-body { padding: 14px 16px 16px; }
+  .tip {
+    display: flex; gap: 8px; align-items: flex-start; padding: 9px 11px;
+    background: var(--pink-soft); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: .78rem; font-weight: 700; line-height: 1.6;
+  }
+  .res-title { margin: 14px 0 9px; font-size: .875rem; font-weight: 900; }
+  .res-title span { color: var(--muted); font-size: .75rem; font-weight: 700; margin-left: 4px; }
+  .res {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+    padding: 10px; border: 2px solid var(--ink); border-radius: 6px;
+    background: #fff; margin-bottom: 9px;
+  }
+  .res-ic {
+    flex: none; width: 40px; height: 40px; border: 2px solid var(--ink); border-radius: 5px;
+    display: grid; place-items: center; font-size: 10px; font-weight: 900; letter-spacing: .5px;
+    background: var(--yellow);
+  }
+  .res-main { flex: 1; min-width: 120px; }
+  .res-main b { display: block; font-size: .82rem; font-weight: 800; line-height: 1.4; }
+  .res-main span { font-size: .72rem; color: var(--muted); font-weight: 700; }
+  .res-btns { display: flex; gap: 7px; margin-left: auto; }
+  .mini {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 34px; padding: 5px 11px; border: 2px solid var(--ink); border-radius: 5px;
+    background: #fff; font-size: .76rem; font-weight: 800; box-shadow: 2px 2px var(--ink);
+  }
+  .mini:active { transform: translate(1px, 1px); box-shadow: 0 0 var(--ink); }
+  .mini-pink { background: var(--pink); }
+  .modal-actions { display: flex; gap: 9px; margin-top: 14px; }
+  .modal-actions .btn { flex: 1; }
+
+  /* ============ Toast ============ */
+  .toast {
+    position: fixed; left: 50%; bottom: 34px; transform: translate(-50%, 12px);
+    z-index: 130; padding: 10px 18px; border: 2px solid var(--ink); border-radius: 6px;
+    background: var(--ink); color: #fff; font-size: .8125rem; font-weight: 800;
+    box-shadow: 3px 3px rgba(0,0,0,.25); opacity: 0; pointer-events: none;
+    transition: opacity .2s, transform .2s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 640px) {
+    .hero { padding: 18px 14px 15px; box-shadow: 4px 5px var(--ink); }
+    .hero::after { width: 170px; height: 130px; }
+    .hero h1 { font-size: clamp(1.5rem, 8vw, 2.2rem); }
+    .hero h1 strong { -webkit-text-stroke: 3px var(--ink); text-shadow: 3px 3px var(--pink), 5px 5px var(--ink); }
+    .grid { grid-template-columns: 1fr; gap: 16px; }
+    .brand-name { font-size: 1rem; }
+    .filters { gap: 7px; }
+    .chip { padding: 6px 11px; font-size: .78rem; }
+    .sort-btn { padding: 5px 10px; font-size: .78rem; }
+    .modal-head { padding: 14px 13px 12px; }
+    .modal-thumb { width: 74px; height: 48px; font-size: 22px; }
+    .modal-body { padding: 12px 13px 14px; }
+  }
+
+  /* ============ 三连解锁 ============ */
+  .unlock-head { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 7px; font-size: .8125rem; font-weight: 900; }
+  .unlock-head span { color: var(--muted); font-weight: 800; }
+  .unlock-head b { color: var(--ink); }
+  .bar { height: 14px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(45deg, var(--pink) 0 8px, #ff9dbb 8px 16px); transition: width .25s ease; }
+  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+  .act-item {
+    display: flex; align-items: center; gap: 7px; padding: 10px 9px;
+    border: 2px solid var(--ink); border-radius: 8px; background: #fff;
+    box-shadow: 3px 3px var(--ink); font-size: .82rem; font-weight: 800;
+    transition: transform .12s, box-shadow .12s, background .12s; text-align: left;
+  }
+  .act-item:active { transform: translate(2px, 2px); box-shadow: 0 0 var(--ink); }
+  .act-item .act-ic { font-size: 17px; line-height: 1; }
+  .act-item .act-state { margin-left: auto; font-size: .68rem; color: var(--muted); white-space: nowrap; }
+  .act-item.done { background: var(--yellow); }
+  .act-item.done .act-state { color: #17663e; }
+  .acts-hint { margin-top: 8px; font-size: .72rem; color: var(--muted); font-weight: 700; }
+  .bili-links { display: flex; gap: 8px; margin-top: 10px; }
+  .bili-links .mini { flex: 1; }
+  .locked-box {
+    margin-top: 14px; padding: 14px 12px; text-align: center;
+    border: 2px dashed var(--ink); border-radius: 8px; background: #f6f6f6;
+    font-size: .82rem; font-weight: 800; color: var(--muted);
+  }
+  .locked-box b { color: var(--ink); }
+  .ok-banner {
+    display: flex; align-items: center; gap: 7px; padding: 9px 11px; margin-top: 12px;
+    border: 2px solid var(--ink); border-radius: 6px; background: #c9f7d9;
+    font-size: .80rem; font-weight: 800; color: #0c3d21;
+  }
+  .act-done { background: #b8f0cc !important; }
+  .act-done:hover { background: #a3e9bd !important; }
+  .reset-link { display: inline-block; margin-top: 10px; font-size: .72rem; color: var(--muted); text-decoration: underline; font-weight: 700; }
+
+  /* ============ 千问办公下载 ============ */
+  .dl-panel { margin-top: 12px; padding: 13px 12px 12px; border: 3px solid var(--ink); border-radius: 10px; background: #fff8d6; box-shadow: 4px 4px var(--ink); }
+  .dl-badge { display: inline-block; padding: 1px 9px; border: 2px solid var(--ink); border-radius: 999px; background: var(--yellow); font-size: .72rem; font-weight: 900; box-shadow: 2px 2px var(--ink); }
+  .dl-name { margin-top: 9px; font-size: 1.06rem; font-weight: 900; }
+  .dl-sub { margin-top: 3px; font-size: .76rem; font-weight: 700; color: var(--muted); }
+  .dl-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 11px; }
+  .dl-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 8px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; box-shadow: 3px 3px var(--ink); text-align: left; transition: transform .12s, box-shadow .12s, background .12s; }
+  .dl-btn:hover { background: #fff3b0; }
+  .dl-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 var(--ink); }
+  .dl-btn b { display: block; font-size: .86rem; font-weight: 900; line-height: 1.2; }
+  .dl-btn small { display: block; font-size: .66rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .dl-ic { font-size: 20px; line-height: 1; }
+  .dl-skip { display: block; margin: 10px auto 0; font-size: .72rem; font-weight: 700; color: var(--muted); text-decoration: underline; }
+
+  /* ============ 配套提示词 ============ */
+  .prompt { border: 2px solid var(--ink); border-radius: 6px; background: #fff; padding: 9px 10px 10px; margin-bottom: 9px; }
+  .prompt-head { display: flex; align-items: center; gap: 8px; }
+  .prompt-head .res-ic { width: 36px; height: 30px; font-size: 9px; }
+  .prompt-head b { flex: 1; min-width: 0; font-size: .82rem; font-weight: 800; }
+  .prompt-text { margin-top: 8px; padding: 8px 9px; border: 2px dashed rgba(23,23,23,.35); border-radius: 5px; background: #fafafa; color: var(--muted); font-size: .74rem; font-weight: 600; line-height: 1.65; white-space: pre-wrap; word-break: break-word; max-height: 120px; overflow-y: auto; }
+
+  .dl-note { margin-top: 8px; text-align: center; font-size: .72rem; font-weight: 700; color: var(--muted); }
+
+  .check-btn { width: 100%; margin-top: 12px; }
+  .check-msg { margin-top: 10px; font-size: .76rem; font-weight: 700; line-height: 1.7; color: var(--muted); }
+  .check-msg.warn { color: #a13a17; }
+  .check-msg .link-btn { background: none; border: 0; padding: 0; font-size: inherit; font-weight: 800; color: var(--pink-deep); text-decoration: underline; cursor: pointer; }
+  .act-item.miss .act-state { color: #c0392b; }
+
+  .base-info { margin-top: 10px; padding: 7px 9px; border: 2px dashed rgba(23,23,23,.35); border-radius: 6px; background: #fff; font-size: .74rem; font-weight: 700; color: var(--muted); }
+</style>
+<script id="toy-sdk" src="https://s1.hdslb.com/bfs/seed/toy/app/sdk/toy-sdk.js" defer></script>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- ============ 顶栏 ============ -->
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark" id="brandMark">新</span>
+      <span class="brand-name" id="brandName">小小新之助资源库</span>
+    </a>
+    <a class="top-link" id="biliHome" href="https://space.bilibili.com/" target="_blank" rel="noopener">B站主页 ↗</a>
+  </header>
+
+  <!-- ============ Hero ============ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1><span class="hl" id="heroHl">视频同款资源</span><strong id="heroStrong">都在这里！</strong></h1>
+      <p class="hero-desc" id="heroDesc">小小新之助的软件、教程、模板和素材，按视频整理好了，点开就能领。</p>
+      <div class="hero-actions">
+        <a class="btn btn-yellow" href="#library">📦 获取全部资源</a>
+        <a class="btn btn-cyan" id="heroBili" href="https://space.bilibili.com/" target="_blank" rel="noopener">▶ 去B站看视频</a>
+      </div>
+      <div class="hero-counts">
+        <span>视频总数 <b id="cntVideo">0</b></span>
+        <span>配套提示词 <b id="cntRes">0</b></span>
+        <span>已解锁 <b id="cntUnlocked">0/12</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 领取方式 ============ -->
+  <div class="guide">
+    <span class="guide-ic">✓</span>
+    <span><b>领取方式：</b>在 B 站关注 <b id="guideAuthor">小小新之助</b>，给对应视频 <b>点赞、投币、收藏</b> 任意完成 3 项，回来点亮进度即可领取配套提示词；再下载 <b>千问办公</b>，按提示词自己上手操作～
+  </div>
+
+  <!-- ============ 列表头 ============ -->
+  <div class="section-head" id="library">
+    <div class="head-row">
+      <span class="section-title" id="listTitle">最新收录</span>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+    <div class="search-box">
+      <span class="ic">🔍</span>
+      <input id="q" type="search" placeholder="搜索视频标题、BV号、分类…" autocomplete="off">
+    </div>
+  </div>
+
+  <!-- ============ 筛选 ============ -->
+  <div class="filters">
+    <div class="chips" id="filterRow"></div>
+    <div class="sorts">
+      <button class="sort-btn active" type="button" data-sort="new">最新</button>
+      <button class="sort-btn" type="button" data-sort="hot">热度</button>
+    </div>
+  </div>
+
+  <!-- ============ 列表 ============ -->
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>没有找到相关资源，换个关键词试试～</div>
+  <div class="more" id="more" hidden><button id="moreBtn" type="button">展开全部 ↓</button></div>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="footer">
+    <div class="links">
+      <a href="#">关于本站</a>
+      <a href="#">失效反馈</a>
+      <a id="footBili" href="https://space.bilibili.com/" target="_blank" rel="noopener">B站主页</a>
+    </div>
+    <div>© 2026 小小新之助资源库 · 视频配套提示词索引，仅供学习交流</div>
+  </footer>
+</div>
+
+<!-- ============ 弹窗 ============ -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="videos.js"></script>
+<script>
+/* ============================================================
+   1. 站点配置
+   ============================================================ */
+let SITE = {
+  name: "小小新之助资源库",
+  author: "小小新之助",
+  biliHome: "https://space.bilibili.com/",   // ★ 换成你的B站主页
+  mark: "新",                                // 头像文字，也可改成图片URL
+  heroHl: "视频同款资源",
+  heroStrong: "都在这里！",
+  heroDesc: "小小新之助的软件、教程、模板和素材，按视频整理好了，点开就能领。",
+  statsUrl: ""   // ★ 你的 Cloudflare Worker 地址（半真实检测用）
+};
+
+/* 分类（顺序即显示顺序） */
+const CATS = ["全部", "软件", "教程", "模板", "素材", "效率", "其他"];
+const CAT_GRAD = {
+  "软件": ["#00aeec", "#0a7fb0"],
+  "教程": ["#2f9e63", "#17663e"],
+  "模板": ["#ff6699", "#e04a82"],
+  "素材": ["#ffd400", "#f0a800"],
+  "效率": ["#7f5af0", "#5b3fd6"],
+  "其他": ["#3a3a3a", "#171717"]
+};
+const CAT_ICON = { "软件": "💻", "教程": "📚", "模板": "📄", "素材": "🎬", "效率": "⚡", "其他": "📦" };
+
+/* ============================================================
+   2. 视频 + 配套提示词  —— 换成自己的就行
+   bvid 是B站视频号；prompts 里放这个视频的配套提示词
+   ============================================================ */
+let ITEMS = [
+  {
+    bvid: "BV1Aa4y1X7a1", cat: "软件", play: 128000, date: "2026-12-10", cover: "",
+    title: "【合集】Windows 必备效率软件 20 款，全部免费无广告",
+    prompts: [
+      {
+        "name": "软件推荐文案生成",
+        "text": "你是我的效率工具顾问。请根据以下使用场景，从这 20 款 Windows 软件中挑选最合适的 3 款，说明推荐理由，并给出安装和上手步骤：\n1. 使用场景：__\n2. 电脑配置：__"
+      }
+    ]
+  },
+  {
+    bvid: "BV1Bb4y1X7b2", cat: "教程", play: 86000, date: "2026-12-09", cover: "",
+    title: "零基础学 Python：从安装到第一个爬虫（附全套源码）",
+    prompts: []
+  },
+  {
+    bvid: "BV1Cc4y1X7c3", cat: "模板", play: 54000, date: "2026-12-08", cover: "",
+    title: "高颜值 PPT 模板 200 套，述职 / 汇报直接用",
+    prompts: [
+      {
+        "name": "Python 逐行讲解",
+        "text": "请逐行解释下面这段 Python 代码的作用，指出潜在的坑，并给出改进后的写法：\n\n# 把代码贴在这里"
+      }
+    ]
+  },
+  {
+    bvid: "BV1Dd4y1X7d4", cat: "素材", play: 73000, date: "2026-12-07", cover: "",
+    title: "剪映 / PR 转场特效素材包，UP 主同款剪辑节奏",
+    prompts: []
+  },
+  {
+    bvid: "BV1Ee4y1X7e5", cat: "效率", play: 45000, date: "2026-12-06", cover: "",
+    title: "我的桌面工作流：5 个软件把效率拉满",
+    prompts: []
+  },
+  {
+    bvid: "BV1Ff4y1X7f6", cat: "教程", play: 98000, date: "2026-12-05", cover: "",
+    title: "手机也能做视频！剪映保姆级教程（含预设）",
+    prompts: []
+  },
+  {
+    bvid: "BV1Gg4y1X7g7", cat: "软件", play: 31000, date: "2026-12-04", cover: "",
+    title: "Mac 效率工具精选，这 12 款真的离不开",
+    prompts: []
+  },
+  {
+    bvid: "BV1Hh4y1X7h8", cat: "模板", play: 62000, date: "2026-12-03", cover: "",
+    title: "简历模板 300 套（Word / PPT / Keynote）",
+    prompts: []
+  },
+  {
+    bvid: "BV1Ii4y1X7i9", cat: "素材", play: 40000, date: "2026-12-02", cover: "",
+    title: "无版权字体 1200 款，商用免费随便用",
+    prompts: []
+  },
+  {
+    bvid: "BV1Jj4y1X7j0", cat: "其他", play: 22000, date: "2026-12-01", cover: "",
+    title: "NAS 影音库整理规范 + 自动命名脚本",
+    prompts: []
+  },
+  {
+    bvid: "BV1Kk4y1X7k1", cat: "教程", play: 71000, date: "2026-11-30", cover: "",
+    title: "英语四六级 + 雅思备考资料全家桶",
+    prompts: []
+  },
+  {
+    bvid: "BV1Ll4y1X7l2", cat: "效率", play: 15000, date: "2026-11-29", cover: "",
+    title: "浏览器插件推荐：这 10 个装上就回不去",
+    prompts: []
+  }
+];
+
+/* ============================================================
+   3. 三连解锁 & 页面逻辑
+   ============================================================ */
+const PAGE = 8;
+const REQUIRE = 3;                       /* 任意完成 3 项即可解锁 */
+const ACTIONS = [
+  { key: "follow", label: "关注", icon: "＋" },
+  { key: "like",   label: "点赞",       icon: "👍" },
+  { key: "coin",   label: "投币",       icon: "🪙" },
+  { key: "fav",    label: "收藏",       icon: "⭐" }
+];
+const STORE_KEY = "xxzs_unlock_v1";
+const DL_KEY = "xxzs_dl_v1";
+/* ★ 千问办公下载链接：换成你的拉新/推广链接即可（两个按钮各自独立） */
+let DOWNLOAD = {
+  appName: "千问办公",
+  tip: "AI 办公助手：写方案、做 PPT、整理表格、总结文档，一句话就能搞定",
+  note: "新用户下载安装并登录，即可参与千问办公新人活动",
+  win: "https://assets.qwenwork.cn/release/latest/qwenworkcn-setup-x64.exe",
+  mac: "https://assets.qwenwork.cn/release/latest/qwenworkcn-darwin-arm64.dmg",
+  page: "https://qwenwork.cn/download"
+};
+
+/* ============================================================
+   4. 文案来源：content.txt（改文案只改这个文件）
+   ============================================================ */
+const CONTENT_URL = "";
+const VIDEOS_URL = "";   // 留空=读同目录 videos.json（由 sync.js / GitHub Action 自动生成）   // 留空=读同目录 content.txt；填 GitHub raw / jsDelivr 地址=所有入口共用一份
+
+function parsePlay(v) {
+  const s = String(v == null ? "" : v).trim();
+  const m = s.match(/([\d.]+)\s*万/);
+  if (m) return Math.round(parseFloat(m[1]) * 10000);
+  const n = parseInt(s.replace(/[^\d]/g, ""), 10);
+  return isNaN(n) ? 0 : n;
+}
+
+function parseContent(text) {
+  const result = { site: {}, download: {}, items: [] };
+  const lines = String(text || "").replace(/\r\n?/g, "\n").split("\n");
+  const G = {
+    "站点名称": "name", "作者": "author", "b站主页": "biliHome", "头像文字": "mark",
+    "主标题": "heroHl", "主标题强调": "heroStrong", "副标题": "heroDesc",
+    "千问办公名称": "appName", "千问办公介绍": "tip", "千问办公活动": "note",
+    "windows下载": "win", "macos下载": "mac", "统计接口": "statsUrl"
+  };
+  let mode = "global";
+  let cur = null;
+  let promptLines = [];
+
+  function flushPrompt() {
+    if (!cur) return;
+    const t = promptLines.join("\n").trim();
+    if (t) cur.prompts.push({ name: cur._promptName || "提示词", text: t });
+    promptLines = [];
+    cur._promptName = "";
+  }
+  function splitKV(line) {
+    const m = line.match(/^([^:：]+)[:：]\s*(.*)$/);
+    if (!m) return null;
+    return { k: m[1].trim().toLowerCase(), v: m[2].trim() };
+  }
+
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i];
+    const tr = raw.trim();
+    if (tr.indexOf("===") === 0) {
+      flushPrompt();
+      cur = { bvid: "", cat: "其他", play: 0, date: "", cover: "", title: "", prompts: [] };
+      result.items.push(cur);
+      mode = "item";
+      continue;
+    }
+    if (mode === "prompt") { promptLines.push(raw); continue; }
+    if (!tr || tr.charAt(0) === "#") continue;
+    const p = splitKV(raw);
+    if (!p) continue;
+
+    if (mode === "global") {
+      const key = G[p.k];
+      if (key) {
+        if (key === "appName" || key === "tip" || key === "note" || key === "win" || key === "mac") result.download[key] = p.v;
+        else result.site[key] = p.v;
+      }
+      continue;
+    }
+    if (p.k === "提示词") { mode = "prompt"; promptLines = []; continue; }
+    if (p.k === "提示词名称") { cur._promptName = p.v; continue; }
+    if (p.k === "b站号" || p.k === "bvid" || p.k === "bv号") { cur.bvid = p.v; continue; }
+    if (p.k === "标题") { cur.title = p.v; continue; }
+    if (p.k === "分类") { cur.cat = p.v || "其他"; continue; }
+    if (p.k === "播放") { cur.play = parsePlay(p.v); continue; }
+    if (p.k === "日期") { cur.date = p.v; continue; }
+    if (p.k === "封面") { cur.cover = p.v; continue; }
+  }
+  flushPrompt();
+  result.items = result.items.filter(function (it) { return !!(it.bvid || it.title); });
+  return result;
+}
+
+async function loadContent() {
+  const urls = [];
+  if (CONTENT_URL) urls.push(CONTENT_URL);
+  urls.push("content.txt");
+  for (let i = 0; i < urls.length; i++) {
+    try {
+      const res = await fetch(urls[i], { cache: "no-store" });
+      if (!res.ok) continue;
+      const data = parseContent(await res.text());
+      if (data.items.length) return data;
+    } catch (e) {}
+  }
+  return null;
+}
+async function loadVideos() {
+  if (window.VIDEOS && Array.isArray(window.VIDEOS) && window.VIDEOS.length) return window.VIDEOS;
+  const urls = [];
+  if (VIDEOS_URL) urls.push(VIDEOS_URL);
+  urls.push("videos.json");
+  for (let i = 0; i < urls.length; i++) {
+    try {
+      const res = await fetch(urls[i], { cache: "no-store" });
+      if (!res.ok) continue;
+      const arr = await res.json();
+      if (Array.isArray(arr) && arr.length) return arr;
+    } catch (e) {}
+  }
+  return null;
+}
+
+
+function applyContent(data, videos) {
+  if (data) {
+    if (data.site) Object.keys(data.site).forEach(function (k) { if (data.site[k]) SITE[k] = data.site[k]; });
+    if (data.download) Object.keys(data.download).forEach(function (k) { if (data.download[k]) DOWNLOAD[k] = data.download[k]; });
+  }
+
+  /* 提示词按 BV 号从 content.txt 里取，视频信息由 videos.json 自动同步 */
+  const promptsBy = {};
+  const promptItems = (data && data.items) ? data.items : [];
+  promptItems.forEach(function (it) {
+    if (!it.bvid) return;
+    if (!promptsBy[it.bvid]) promptsBy[it.bvid] = [];
+    (it.prompts || []).forEach(function (p) { promptsBy[it.bvid].push(p); });
+  });
+
+  if (videos && videos.length) {
+    ITEMS = videos.map(function (v) {
+      return {
+        bvid: v.bvid || "",
+        title: v.title || "",
+        cat: v.cat || "其他",
+        play: v.play || 0,
+        date: v.date || "",
+        cover: v.cover || "",
+        prompts: promptsBy[v.bvid] || []
+      };
+    }).sort(function (x, y) { return String(y.date).localeCompare(String(x.date)); });
+  } else if (promptItems.length) {
+    ITEMS = promptItems.map(function (it) {
+      const copy = Object.assign({}, it);
+      copy.prompts = it.prompts || [];
+      return copy;
+    });
+  }
+
+  ITEMS.forEach(function (it) {
+    const c = it.cat || "其他";
+    if (CATS.indexOf(c) < 0) {
+      CATS.push(c);
+      if (!CAT_GRAD[c]) CAT_GRAD[c] = ["#3a3a3a", "#171717"];
+      if (!CAT_ICON[c]) CAT_ICON[c] = "📦";
+    }
+  });
+}
+
+
+let unlocks = {};
+try { unlocks = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { unlocks = {}; }
+let downloaded = false, dlOs = "";
+try {
+  const _dl = JSON.parse(localStorage.getItem(DL_KEY) || "{}") || {};
+  downloaded = _dl.done === true; dlOs = _dl.os || "";
+} catch (e) {}
+let modalBvid = null;
+const state = { q: "", cat: "全部", sort: "new", limit: PAGE };
+const $ = function (s) { return document.querySelector(s); };
+const $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+  });
+}
+function biliUrl(it) { return "https://www.bilibili.com/video/" + it.bvid; }
+function catGrad(c) { return CAT_GRAD[c] || CAT_GRAD["其他"]; }
+function catIcon(c) { return CAT_ICON[c] || "📦"; }
+function fmtPlay(n) {
+  n = Number(n) || 0;
+  if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, "") + "万";
+  if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "k";
+  return String(n);
+}
+function shortDate(d) { return String(d || "").slice(5); }
+
+/* ---------- 解锁状态 ---------- */
+function stateOf(bvid) { return unlocks[bvid] || {}; }
+function progressOf(bvid) {
+  const u = stateOf(bvid);
+  return ACTIONS.filter(function (a) { return u[a.key] === true; }).length;
+}
+function isUnlocked(bvid) { return progressOf(bvid) >= REQUIRE; }
+function saveUnlocks() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(unlocks)); } catch (e) {}
+}
+function saveDownloaded(os) {
+  downloaded = true; dlOs = os || "";
+  try { localStorage.setItem(DL_KEY, JSON.stringify({ done: true, os: dlOs })); } catch (e) {}
+}
+function downloadUrl(os) {
+  if (os === "win") return DOWNLOAD.win;
+  if (os === "mac") return DOWNLOAD.mac;
+  return DOWNLOAD.page;
+}
+function toggleAction(bvid, key) {
+  const u = Object.assign({}, stateOf(bvid));
+  if (u[key]) delete u[key]; else u[key] = true;
+  unlocks[bvid] = u;
+  saveUnlocks();
+  if (isUnlocked(bvid)) toast("三连验证通过！已解锁本视频的提示词 🎉");
+  renderAll();
+  renderModal(bvid);
+}
+
+/* ---------- Toast / 复制 ---------- */
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1600);
+}
+function copyText(text, okMsg) {
+  const done = function () { toast(okMsg || "已复制"); };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); done(); } catch (e) { toast("复制失败，请手动长按选择"); }
+  document.body.removeChild(ta);
+}
+
+/* ---------- 数据 ---------- */
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  const list = ITEMS.filter(function (it) {
+    if (state.cat !== "全部" && it.cat !== state.cat) return false;
+    if (!q) return true;
+    const names = (it.prompts || []).map(function (p) { return p.name || ""; }).join(" ");
+    return (it.title + it.bvid + it.cat + names).toLowerCase().indexOf(q) > -1;
+  });
+  if (state.sort === "hot") list.sort(function (a, b) { return b.play - a.play; });
+  else list.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+  return list;
+}
+
+function coverHTML(it) {
+  const g = catGrad(it.cat);
+  const bg = "--c1:" + g[0] + ";--c2:" + g[1];
+  const img = it.cover
+    ? '<img src="' + esc(it.cover) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+    : '<span class="ph">' + catIcon(it.cat) + '</span><span class="ph-text">' + esc(it.cat) + "</span>";
+  return '<div class="cover" style="' + bg + '">' + img +
+    '<span class="tag-cat">' + esc(it.cat) + "</span>" +
+    '<span class="tag-play">▶ ' + fmtPlay(it.play) + "</span></div>";
+}
+
+function renderChips() {
+  const counts = {};
+  ITEMS.forEach(function (it) { counts[it.cat] = (counts[it.cat] || 0) + 1; });
+  if (state.cat !== "全部" && !counts[state.cat]) state.cat = "全部";
+  $("#filterRow").innerHTML = CATS.filter(function (c) {
+    return c === "全部" || counts[c] > 0;
+  }).map(function (c) {
+    const n = c === "全部" ? ITEMS.length : counts[c];
+    return '<button class="chip' + (state.cat === c ? " active" : "") + '" type="button" data-cat="' + esc(c) + '">' +
+      esc(c) + " " + n + "</button>";
+  }).join("");
+}
+
+function renderList() {
+  const list = filtered();
+  const show = list.slice(0, state.limit);
+  $("#grid").innerHTML = show.map(function (it) {
+    const unlocked = isUnlocked(it.bvid);
+    return '<article class="card" data-bvid="' + esc(it.bvid) + '">' +
+      coverHTML(it) +
+      '<div class="card-info">' +
+        '<h3 class="card-name">' + esc(it.title) + "</h3>" +
+        '<div class="card-row">' +
+          "<span>▶ " + fmtPlay(it.play) + "</span>" +
+          "<span>" + esc(shortDate(it.date)) + "</span>" +
+          '<span class="card-res-count">' + (unlocked ? "📝 " + (it.prompts ? it.prompts.length : 0) + " 个提示词" : "🔒 待解锁") + "</span>" +
+        "</div>" +
+      "</div>" +
+      '<div class="card-actions">' +
+        '<button class="act-watch" type="button" data-act="watch">▶ 看视频</button>' +
+        '<button class="act-claim' + (unlocked ? " act-done" : "") + '" type="button" data-act="claim">' +
+          (unlocked ? "查看提示词" : "三连解锁") + "</button>" +
+      "</div></article>";
+  }).join("");
+
+  const total = list.length;
+  $("#empty").hidden = total !== 0;
+  $("#resultCount").textContent = (state.q ? "搜索「" + state.q + "」· " : "") + "共 " + total + " 个视频";
+  $("#listTitle").textContent = state.q ? "搜索结果" : (state.cat === "全部" ? "最新收录" : state.cat);
+
+  const more = $("#more");
+  if (total > state.limit) {
+    more.hidden = false;
+    $("#moreBtn").textContent = "展开全部 ↓（还有 " + (total - state.limit) + " 个）";
+  } else if (total > PAGE) {
+    more.hidden = false;
+    $("#moreBtn").textContent = "收起 ↑";
+  } else {
+    more.hidden = true;
+  }
+}
+
+function renderStats() {
+  const resCount = ITEMS.reduce(function (n, it) { return n + ((it.prompts || []).length); }, 0);
+  const unlockedCount = ITEMS.filter(function (it) { return isUnlocked(it.bvid); }).length;
+  $("#cntVideo").textContent = ITEMS.length;
+  $("#cntRes").textContent = resCount;
+  $("#cntUnlocked").textContent = unlockedCount + "/" + ITEMS.length;
+}
+
+function renderAll() { renderChips(); renderList(); renderStats(); }
+
+/* ---------- 弹窗 ---------- */
+function copyAllText(it) {
+  return (it.prompts || []).map(function (p) {
+    return "【" + (p.name || "提示词") + "】\n" + (p.text || "");
+  }).join("\n\n");
+}
+
+function promptsHtml(it) {
+  const list = it.prompts || [];
+  if (!list.length) return "";
+  return '<div class="res-title">配套提示词<span>共 ' + list.length + " 个</span></div>" +
+    list.map(function (p, i) {
+      const text = p.text || "";
+      return '<div class="prompt">' +
+        '<div class="prompt-head">' +
+          '<span class="res-ic">TXT</span>' +
+          '<b>' + esc(p.name || "提示词 " + (i + 1)) + "</b>" +
+          '<button class="mini" type="button" data-copy="' + esc(text) + '">复制</button>' +
+        "</div>" +
+        '<div class="prompt-text">' + esc(text) + "</div>" +
+      "</div>";
+    }).join("");
+}
+function timeout(ms) {
+  return new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, ms); });
+}
+const checkState = {};
+const BASE_KEY = "xxzs_base_v1";
+let bases = {};
+try { bases = JSON.parse(localStorage.getItem(BASE_KEY) || "{}") || {}; } catch (e) { bases = {}; }
+
+function statsUrl() { return String(SITE.statsUrl || "").trim(); }
+function hasToyApi() {
+  const t = window.toy;
+  let inFrame = false;
+  try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+  return !!(t && typeof t.getAuthorRelation === "function" && typeof t.getVideoUserActions === "function" && inFrame);
+}
+async function fetchStats(bvid) {
+  const base = statsUrl();
+  if (!base) return null;
+  try {
+    const res = await fetch(base.replace(/\/+$/, "") + "/stats?bvid=" + encodeURIComponent(bvid), { cache: "no-store" });
+    const d = await res.json();
+    if (!d || d.ok !== true) return null;
+    return d;
+  } catch (e) { return null; }
+}
+function saveBase(bvid, d) {
+  bases[bvid] = { like: d.like, coin: d.coin, fav: d.fav, ts: Date.now() };
+  try { localStorage.setItem(BASE_KEY, JSON.stringify(bases)); } catch (e) {}
+}
+async function ensureBase(bvid) {
+  if (!statsUrl()) return null;
+  if (bases[bvid]) return bases[bvid];
+  const d = await fetchStats(bvid);
+  if (d) saveBase(bvid, d);
+  return bases[bvid] || null;
+}
+async function refreshBaseInfo(bvid) {
+  const el = $("#mBaseInfo");
+  if (!el) return;
+  let b = bases[bvid];
+  if (!b) b = await ensureBase(bvid);
+  const el2 = $("#mBaseInfo");
+  if (!el2) return;
+  if (b) el2.textContent = "已记录当前数据：点赞 " + b.like + " · 投币 " + b.coin + " · 收藏 " + b.fav;
+  else el2.textContent = "读取视频数据失败，请检查网络或统计接口地址";
+}
+
+function checkFail(msg, bvid) {
+  const btn = $("#mCheck");
+  if (btn) { btn.disabled = false; btn.textContent = "检测我的三连"; }
+  const box = $("#mCheckMsg");
+  if (box) { box.className = "check-msg warn"; box.textContent = msg; }
+}
+
+async function runStatsCheck(bvid) {
+  const btn = $("#mCheck");
+  const msg = $("#mCheckMsg");
+  const base = bases[bvid] || await ensureBase(bvid);
+  if (!base) {
+    if (btn) { btn.disabled = false; btn.textContent = "检测我的三连"; }
+    if (msg) { msg.className = "check-msg warn"; msg.textContent = "读取视频数据失败：请稍后重试，或检查统计接口地址。"; }
+    return;
+  }
+  const now = await fetchStats(bvid);
+  if (!now) {
+    if (btn) { btn.disabled = false; btn.textContent = "检测我的三连"; }
+    if (msg) { msg.className = "check-msg warn"; msg.textContent = "读取视频数据失败：请稍后重试。"; }
+    return;
+  }
+  const likeUp = now.like > base.like;
+  const coinUp = now.coin > base.coin;
+  const favUp = now.fav > base.fav;
+  checkState[bvid] = { followed: null, liked: likeUp, coined: coinUp, favorited: favUp };
+  const n = [likeUp, coinUp, favUp].filter(function (v) { return v; }).length;
+  if (n >= REQUIRE) {
+    unlocks[bvid] = { follow: true, like: true, coin: true, fav: true };
+    saveUnlocks();
+    toast("检测通过，已解锁 🎉");
+    renderAll();
+    renderModal(bvid);
+    return;
+  }
+  renderModal(bvid);
+  const m2 = $("#mCheckMsg");
+  if (m2) {
+    const miss = [];
+    if (!likeUp) miss.push("点赞");
+    if (!coinUp) miss.push("投币");
+    if (!favUp) miss.push("收藏");
+    m2.className = "check-msg warn";
+    m2.innerHTML = "还没检测到：" + miss.join("、") + "（B站数据可能有延迟，稍等几秒再点一次）。<br>如果刚刚忘了先打开本页记录数据，可以 " +
+      '<button class="link-btn" type="button" id="mSoftUnlock">直接领取（不校验）</button>';
+  }
+  const soft2 = $("#mSoftUnlock");
+  if (soft2) soft2.onclick = function () { softUnlock(bvid); };
+}
+
+async function runCheck(bvid) {
+  const btn = $("#mCheck");
+  const msg = $("#mCheckMsg");
+  if (btn) { btn.disabled = true; btn.textContent = "检测中…"; }
+  if (msg) { msg.className = "check-msg"; msg.textContent = ""; }
+
+  if (!hasToyApi()) {
+    if (statsUrl()) return runStatsCheck(bvid);
+    if (btn) { btn.disabled = false; btn.textContent = "检测我的三连"; }
+    if (msg) {
+      msg.className = "check-msg warn";
+      msg.innerHTML = "当前打开方式读不到你的 B站互动记录。请从 <b>B站「视频同款工具」</b>进入后点检测，或 " +
+        '<button class="link-btn" type="button" id="mSoftUnlock">直接领取（不校验）</button>。';
+    }
+    const soft = $("#mSoftUnlock");
+    if (soft) soft.onclick = function () { softUnlock(bvid); };
+    return;
+  }
+
+  const toy = window.toy;
+  let followed = null, liked = null, coined = null, favorited = null;
+  try {
+    const rel = await Promise.race([toy.getAuthorRelation(), timeout(8000)]);
+    if (rel && rel.status === "unauthorized") return checkFail("需要先在 B站 登录后再检测", bvid);
+    if (rel && rel.data && typeof rel.data.isFollowing === "boolean") followed = rel.data.isFollowing;
+
+    const acts = await Promise.race([toy.getVideoUserActions({ videos: [{ bvid: bvid }] }), timeout(8000)]);
+    if (acts && acts.status === "unauthorized") return checkFail("需要先在 B站 登录后再检测", bvid);
+    const item = acts && Array.isArray(acts.items) ? acts.items.filter(function (x) { return x && x.bvid === bvid; })[0] : null;
+    if (item) {
+      liked = item.liked === true;
+      coined = typeof item.coinCount === "number" ? item.coinCount > 0 : null;
+      favorited = item.favorited === true;
+    }
+  } catch (e) {
+    if (statsUrl()) return runStatsCheck(bvid);
+    return checkFail("检测超时或失败，请稍后重试", bvid);
+  }
+
+  checkState[bvid] = { followed: followed, liked: liked, coined: coined, favorited: favorited };
+  const n = [followed, liked, coined, favorited].filter(function (v) { return v === true; }).length;
+
+  if (n >= REQUIRE) {
+    unlocks[bvid] = { follow: true, like: true, coin: true, fav: true };
+    saveUnlocks();
+    toast("检测通过，已解锁 🎉");
+    renderAll();
+    renderModal(bvid);
+    return;
+  }
+
+  renderModal(bvid);
+  const m2 = $("#mCheckMsg");
+  if (m2) {
+    const missing = [];
+    if (followed !== true) missing.push("关注");
+    if (liked !== true) missing.push("点赞");
+    if (coined !== true) missing.push("投币");
+    if (favorited !== true) missing.push("收藏");
+    m2.className = "check-msg warn";
+    m2.textContent = "已检测到 " + n + " 项，还差：" + missing.join("、") + "。去 B站 补完后再点一次检测。";
+  }
+}
+function softUnlock(bvid) {
+  unlocks[bvid] = { follow: true, like: true, coin: true, fav: true };
+  saveUnlocks();
+  toast("已解锁（未校验）");
+  renderAll();
+  renderModal(bvid);
+}
+
+function renderModal(bvid) {
+  modalBvid = bvid;
+  const it = ITEMS.filter(function (x) { return x.bvid === bvid; })[0];
+  if (!it) return;
+  const g = catGrad(it.cat);
+  const unlocked = isUnlocked(bvid);
+  const u = stateOf(bvid);
+  const done = progressOf(bvid);
+  let bodyHtml = "";
+
+  if (unlocked) {
+    const pList = it.prompts || [];
+    bodyHtml =
+      '<div class="ok-banner"><span>🎉</span><span>验证通过！已解锁本视频的配套提示词</span></div>' +
+      (pList.length
+        ? promptsHtml(it)
+        : '<div class="locked-box">📝 该视频的提示词整理中，先看看千问办公新人活动吧～</div>') +
+      '<div class="dl-panel">' +
+        '<div class="dl-badge">🎁 千问办公新人活动</div>' +
+        '<div class="dl-name">' + esc(DOWNLOAD.appName) + "</div>" +
+        '<div class="dl-sub">' + esc(DOWNLOAD.tip) + (downloaded ? "（已下载 ✓）" : "") + "</div>" +
+        '<div class="dl-btns">' +
+          '<button class="dl-btn" type="button" data-os="win"><span class="dl-ic">🪟</span><span><b>Windows</b><small>点击下载安装</small></span></button>' +
+          '<button class="dl-btn" type="button" data-os="mac"><span class="dl-ic">🍎</span><span><b>macOS</b><small>点击下载安装</small></span></button>' +
+        "</div>" +
+        '<div class="dl-note">' + esc(DOWNLOAD.note) + "</div>" +
+      "</div>" +
+      '<div class="modal-actions">' +
+        '<a class="btn btn-pink" href="' + esc(biliUrl(it)) + '" target="_blank" rel="noopener">▶ 去B站看视频</a>' +
+        (pList.length ? '<button class="btn" type="button" id="mCopyAll">复制全部提示词</button>' : "") +
+      "</div>" +
+      '<div style="text-align:center"><button class="reset-link" type="button" id="mReset">重新验证</button></div>';
+  } else {
+    const cmap = { follow: "followed", like: "liked", coin: "coined", fav: "favorited" };
+    const ck = checkState[bvid] || null;
+    const ckCount = ck ? ["followed", "liked", "coined", "favorited"].filter(function (k) { return ck[k] === true; }).length : 0;
+    const actsHtml = ACTIONS.map(function (a) {
+      const v = ck ? ck[cmap[a.key]] : null;
+      const cls = v === true ? " done" : (v === false ? " miss" : "");
+      const txt = v === true ? "✓ 已通过" : (v === false ? "✗ 未完成" : "未检测");
+      return '<div class="act-item' + cls + '">' +
+        '<span class="act-ic">' + a.icon + "</span>" +
+        "<span>" + a.label + "</span>" +
+        '<span class="act-state">' + txt + "</span></div>";
+    }).join("");
+    const useStats = !hasToyApi() && !!statsUrl();
+    const tipHtml = useStats
+      ? '先确认下面<b>当前数据</b>已记录 → 去 B 站给这个视频 <b>点赞 / 投币 / 收藏</b> → 回来点「检测我的三连」，三项数字都涨了就通过。'
+      : '先在 B 站给这个视频 <b>点赞 / 投币 / 收藏</b>，并 <b>关注 UP 主</b>，任意完成 3 项后点下面的「检测我的三连」。';
+    bodyHtml =
+      '<div class="tip"><span>📌</span><span>' + tipHtml + '</span></div>' +
+      (useStats ? '<div class="base-info" id="mBaseInfo">正在读取当前数据…</div>' : '') +
+      '<div class="unlock-head"><span>互动检测</span><span><b>' + ckCount + "</b> / " + REQUIRE + "</span></div>" +
+      '<div class="bar"><i style="width:' + Math.min(100, Math.round(ckCount / REQUIRE * 100)) + '%"></i></div>' +
+      '<div class="acts">' + actsHtml + "</div>" +
+      (useStats ? '<div class="acts-hint">关注 UP 主无法自动检测；检测项为 点赞 / 投币 / 收藏，三项都要增加。</div>' : '') +
+      '<button class="btn btn-pink check-btn" type="button" id="mCheck">检测我的三连</button>' +
+      '<div class="check-msg" id="mCheckMsg"></div>' +
+      '<div class="bili-links">' +
+        '<a class="mini" href="' + esc(SITE.biliHome) + '" target="_blank" rel="noopener">去关注 UP 主 ↗</a>' +
+        '<a class="mini mini-pink" href="' + esc(biliUrl(it)) + '" target="_blank" rel="noopener">去视频页三连 ↗</a>' +
+      "</div>" +
+      '<div class="locked-box">🔒 检测通过后显示 <b>' + (it.prompts ? it.prompts.length : 0) + "</b> 个提示词 + 千问办公下载</div>";
+  }
+
+  $("#modal").innerHTML =
+    '<button class="modal-close" type="button" id="mClose" aria-label="关闭">✕</button>' +
+    '<div class="modal-head">' +
+      '<div class="modal-thumb" style="--c1:' + g[0] + ";--c2:" + g[1] + '">' + catIcon(it.cat) + "</div>" +
+      '<div style="flex:1;min-width:0">' +
+        "<h2>" + esc(it.title) + "</h2>" +
+        '<div class="meta">' +
+          "<span>" + esc(it.cat) + "</span>" +
+          "<span>▶ " + fmtPlay(it.play) + "</span>" +
+          "<span>" + esc(it.date) + "</span>" +
+          "<span>" + esc(it.bvid) + "</span>" +
+        "</div>" +
+      "</div>" +
+    "</div>" +
+    '<div class="modal-body">' + bodyHtml + "</div>";
+
+  $("#mClose").onclick = closeModal;
+  const chkBtn = $("#mCheck");
+  if (chkBtn) chkBtn.onclick = function () { runCheck(bvid); };
+  if ($("#mBaseInfo")) refreshBaseInfo(bvid);
+  $$("#modal .dl-btn").forEach(function (b) {
+    b.onclick = function () {
+      const os = b.getAttribute("data-os");
+      const url = downloadUrl(os);
+      if (url) window.open(url, "_blank", "noopener");
+      saveDownloaded(os);
+      toast("已打开下载链接，感谢支持！");
+      renderModal(bvid);
+    };
+  });
+  $$("#modal [data-copy]").forEach(function (b) {
+    b.onclick = function () { copyText(b.getAttribute("data-copy")); };
+  });
+  const allBtn = $("#mCopyAll");
+  if (allBtn) allBtn.onclick = function () { copyText(copyAllText(it), "全部链接已复制"); };
+  const resetBtn = $("#mReset");
+  if (resetBtn) resetBtn.onclick = function () {
+    delete unlocks[bvid];
+    saveUnlocks();
+    toast("已重置互动进度");
+    renderAll();
+    renderModal(bvid);
+  };
+}
+
+function openModal(bvid) {
+  renderModal(bvid);
+  $("#overlay").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function closeModal() {
+  $("#overlay").classList.remove("show");
+  document.body.style.overflow = "";
+  modalBvid = null;
+}
+
+/* ---------- 事件 ---------- */
+function bind() {
+  $("#filterRow").addEventListener("click", function (e) {
+    const b = e.target.closest("[data-cat]");
+    if (!b) return;
+    state.cat = b.getAttribute("data-cat");
+    state.limit = PAGE;
+    renderChips(); renderList();
+  });
+
+  $$(".sort-btn").forEach(function (b) {
+    b.onclick = function () {
+      state.sort = b.getAttribute("data-sort");
+      state.limit = PAGE;
+      $$(".sort-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
+      renderList();
+    };
+  });
+
+  const q = $("#q");
+  q.addEventListener("input", function () {
+    state.q = q.value;
+    state.limit = PAGE;
+    renderList();
+  });
+
+  $("#moreBtn").onclick = function () {
+    const total = filtered().length;
+    state.limit = state.limit >= total ? PAGE : total;
+    renderList();
+  };
+
+  $("#grid").addEventListener("click", function (e) {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    const bvid = card.getAttribute("data-bvid");
+    const act = e.target.closest("[data-act]");
+    if (act && act.getAttribute("data-act") === "watch") {
+      const it = ITEMS.filter(function (x) { return x.bvid === bvid; })[0];
+      if (it) window.open(biliUrl(it), "_blank", "noopener");
+      return;
+    }
+    openModal(bvid);
+  });
+
+  $("#overlay").addEventListener("click", function (e) { if (e.target.id === "overlay") closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+}
+
+/* ---------- 初始化 ---------- */
+(function init() {
+  async function boot() {
+    try {
+      const data = await loadContent();
+      const videos = await loadVideos();
+      applyContent(data, videos);
+    } catch (e) {}
+
+    document.title = SITE.name;
+    $("#brandName").textContent = SITE.name;
+    $("#brandMark").textContent = SITE.mark;
+    $("#guideAuthor").textContent = SITE.author;
+    $("#heroHl").textContent = SITE.heroHl;
+    $("#heroStrong").textContent = SITE.heroStrong;
+    $("#heroDesc").textContent = SITE.heroDesc;
+    $("#biliHome").href = SITE.biliHome;
+    $("#heroBili").href = SITE.biliHome;
+    $("#footBili").href = SITE.biliHome;
+
+    renderAll(); bind();
+  }
+  boot();
+})();
+
+</script>
+</body>
+</html>
