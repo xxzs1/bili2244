@@ -84,3 +84,9 @@ B站号：BV1rh1YzFESS
 提示词名称：
 提示词：
 帮我把github上huaotem-bot/GeZi-downloader最新发布版部署本机
+
+=== 视频
+B站号：BV1iEUNzLENE
+提示词名称：
+提示词：
+帮我把GitHub上的linshenkx/prompt-optimizer部署到本地桌面
