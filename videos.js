@@ -5,7 +5,7 @@ window.VIDEOS = [
     "author": "拽兔实用分享",
     "title": "提示词界的天塌了！GitHub 4.4万星开源神器，一句话榨出大师级提示词",
     "cat": "日常",
-    "play": 100,
+    "play": 101,
     "date": "2026-12-15",
     "cover": "https://i2.hdslb.com/bfs/archive/0690b4f49d382e94329d51352a1d5880b24cf011.jpg"
   },
@@ -65,7 +65,7 @@ window.VIDEOS = [
     "author": "小小之新助",
     "title": "告别网盘限速！鸽子下载器实测｜多网盘聚合免转存",
     "cat": "影视剪辑",
-    "play": 1119,
+    "play": 1120,
     "date": "2026-12-01",
     "cover": "https://i2.hdslb.com/bfs/archive/837614e86cde6edaef0dd72b7be295f5884080de.jpg"
   }
