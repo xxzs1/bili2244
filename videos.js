@@ -5,7 +5,7 @@ window.VIDEOS = [
     "author": "拽兔实用分享",
     "title": "提示词界的天塌了！GitHub 4.4万星开源神器，一句话榨出大师级提示词",
     "cat": "日常",
-    "play": 96,
+    "play": 100,
     "date": "2026-12-15",
     "cover": "https://i2.hdslb.com/bfs/archive/0690b4f49d382e94329d51352a1d5880b24cf011.jpg"
   },
@@ -35,7 +35,7 @@ window.VIDEOS = [
     "author": "小小之新助",
     "title": "被老粉自己做出来了！这款开源听歌软件，无广告还能白嫖 VIP",
     "cat": "软件应用",
-    "play": 83,
+    "play": 85,
     "date": "2026-12-04",
     "cover": "https://i0.hdslb.com/bfs/archive/37fd158c88d5cf362beb5fe9b5f986ff53aa2791.jpg"
   },
@@ -55,7 +55,7 @@ window.VIDEOS = [
     "author": "小小之新助",
     "title": "把 AI 老婆装进电脑｜Project AIRI 上手",
     "cat": "影视剪辑",
-    "play": 100,
+    "play": 102,
     "date": "2026-12-02",
     "cover": "https://i1.hdslb.com/bfs/archive/e8415dd0c75faf11179a2a286726a996970dce05.jpg"
   },
@@ -65,7 +65,7 @@ window.VIDEOS = [
     "author": "小小之新助",
     "title": "告别网盘限速！鸽子下载器实测｜多网盘聚合免转存",
     "cat": "影视剪辑",
-    "play": 1112,
+    "play": 1119,
     "date": "2026-12-01",
     "cover": "https://i2.hdslb.com/bfs/archive/837614e86cde6edaef0dd72b7be295f5884080de.jpg"
   }
