@@ -65,7 +65,7 @@ window.VIDEOS = [
     "author": "小小之新助",
     "title": "告别网盘限速！鸽子下载器实测｜多网盘聚合免转存",
     "cat": "影视剪辑",
-    "play": 1124,
+    "play": 1125,
     "date": "2026-12-01",
     "cover": "https://i2.hdslb.com/bfs/archive/837614e86cde6edaef0dd72b7be295f5884080de.jpg"
   }
