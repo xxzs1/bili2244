@@ -25,7 +25,7 @@ window.VIDEOS = [
     "author": "小小之新助",
     "title": "免模拟器免插件！GitHub 1.2k Star 的七合一视频客户端，4K 带弹幕",
     "cat": "软件应用",
-    "play": 86,
+    "play": 87,
     "date": "2026-12-04",
     "cover": "https://i2.hdslb.com/bfs/archive/e9f14c372bafe00fffa7601885ef82a912b95b59.jpg"
   },
