@@ -25,7 +25,7 @@ window.VIDEOS = [
     "author": "小小之新助",
     "title": "免模拟器免插件！GitHub 1.2k Star 的七合一视频客户端，4K 带弹幕",
     "cat": "软件应用",
-    "play": 87,
+    "play": 88,
     "date": "2026-12-04",
     "cover": "https://i2.hdslb.com/bfs/archive/e9f14c372bafe00fffa7601885ef82a912b95b59.jpg"
   },
@@ -45,7 +45,7 @@ window.VIDEOS = [
     "author": "小小之新助",
     "title": "10w星开源项目，白嫖77家AI模型",
     "cat": "影视剪辑",
-    "play": 36,
+    "play": 37,
     "date": "2026-12-02",
     "cover": "https://i0.hdslb.com/bfs/archive/51b2e1368045abb35c0791b550bf46568096b170.jpg"
   },
@@ -55,7 +55,7 @@ window.VIDEOS = [
     "author": "小小之新助",
     "title": "把 AI 老婆装进电脑｜Project AIRI 上手",
     "cat": "影视剪辑",
-    "play": 110,
+    "play": 112,
     "date": "2026-12-02",
     "cover": "https://i1.hdslb.com/bfs/archive/e8415dd0c75faf11179a2a286726a996970dce05.jpg"
   },
@@ -65,7 +65,7 @@ window.VIDEOS = [
     "author": "小小之新助",
     "title": "告别网盘限速！鸽子下载器实测｜多网盘聚合免转存",
     "cat": "影视剪辑",
-    "play": 1133,
+    "play": 1134,
     "date": "2026-12-01",
     "cover": "https://i2.hdslb.com/bfs/archive/837614e86cde6edaef0dd72b7be295f5884080de.jpg"
   }
