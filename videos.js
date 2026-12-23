@@ -55,7 +55,7 @@ window.VIDEOS = [
     "author": "小小之新助",
     "title": "把 AI 老婆装进电脑｜Project AIRI 上手",
     "cat": "影视剪辑",
-    "play": 112,
+    "play": 113,
     "date": "2026-12-02",
     "cover": "https://i1.hdslb.com/bfs/archive/e8415dd0c75faf11179a2a286726a996970dce05.jpg"
   },
