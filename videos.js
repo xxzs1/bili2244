@@ -25,7 +25,7 @@ window.VIDEOS = [
     "author": "小小之新助",
     "title": "免模拟器免插件！GitHub 1.2k Star 的七合一视频客户端，4K 带弹幕",
     "cat": "软件应用",
-    "play": 93,
+    "play": 95,
     "date": "2026-12-04",
     "cover": "https://i2.hdslb.com/bfs/archive/e9f14c372bafe00fffa7601885ef82a912b95b59.jpg"
   },
@@ -35,7 +35,7 @@ window.VIDEOS = [
     "author": "小小之新助",
     "title": "被老粉自己做出来了！这款开源听歌软件，无广告还能白嫖 VIP",
     "cat": "软件应用",
-    "play": 105,
+    "play": 106,
     "date": "2026-12-04",
     "cover": "https://i0.hdslb.com/bfs/archive/37fd158c88d5cf362beb5fe9b5f986ff53aa2791.jpg"
   },
@@ -65,7 +65,7 @@ window.VIDEOS = [
     "author": "小小之新助",
     "title": "告别网盘限速！鸽子下载器实测｜多网盘聚合免转存",
     "cat": "影视剪辑",
-    "play": 1157,
+    "play": 1160,
     "date": "2026-12-01",
     "cover": "https://i2.hdslb.com/bfs/archive/837614e86cde6edaef0dd72b7be295f5884080de.jpg"
   }
